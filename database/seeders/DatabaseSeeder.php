@@ -184,5 +184,11 @@ class DatabaseSeeder extends Seeder
                 ['id' => 15, 'project_id' => 7, 'developer_id' => 7, 'harga' => 5000000,  'durasi' => 12, 'proposal' => 'Termasuk dokumentasi skema dan pelatihan singkat.', 'is_winner' => false],
             ], ['id'], ['project_id', 'developer_id', 'harga', 'durasi', 'proposal', 'is_winner']);
         });
+
+        // Di server publik, ganti password semua akun dummy lewat variabel DEMO_PASSWORD
+        if ($password = getenv('DEMO_PASSWORD')) {
+            DB::table('users')->where('email', 'like', '%@example.com')
+                ->update(['password' => bcrypt($password)]);
+        }
     }
 }
