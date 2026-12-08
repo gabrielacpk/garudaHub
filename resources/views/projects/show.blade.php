@@ -43,6 +43,13 @@
                             @if($b->is_winner)
                                 <span class="badge win">Pemenang</span>
                             @endif
+                            <div class="muted">
+                                @if($b->developer->ratings_count)
+                                    &#9733; {{ number_format($b->developer->ratings_avg_nilai, 1) }} / 5 ({{ $b->developer->ratings_count }} rating)
+                                @else
+                                    Belum ada rating
+                                @endif
+                            </div>
                         </td>
                         <td>{{ $b->formatted_harga }}</td>
                         <td>{{ $b->durasi }} hari</td>
@@ -60,6 +67,30 @@
             </table>
         @endif
     </div>
+
+    @if($project->rating)
+        <div class="card">
+            <h2>Rating Developer</h2>
+            <p>&#9733; {{ $project->rating->nilai }} / 5</p>
+            <p style="white-space:pre-line;">{{ $project->rating->komentar }}</p>
+        </div>
+    @elseif($owner && $project->status === 'ditutup' && $project->bids->contains('is_winner', true))
+        <div class="card">
+            <h2>Beri Rating Developer</h2>
+            <form method="post" action="{{ route('ratings.store', $project) }}">
+                @csrf
+                <label>Nilai</label>
+                <select name="nilai" required>
+                    @for($i = 5; $i >= 1; $i--)
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
+                </select>
+                <label>Komentar (opsional)</label>
+                <textarea name="komentar" maxlength="500">{{ old('komentar') }}</textarea>
+                <p><button type="submit">Kirim rating</button></p>
+            </form>
+        </div>
+    @endif
 
     @if($u && $u->isDeveloper())
         @if($alreadyBid)

@@ -45,6 +45,12 @@ class User extends Authenticatable
         return $this->hasMany(Bid::class, 'developer_id');
     }
 
+    // Rating yang diterima user ini sebagai developer
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class, 'developer_id');
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

@@ -29,8 +29,11 @@ class ProjectController extends Controller
     {
         $project->load([
             'client',
+            'rating',
             'bids' => fn ($query) => $query
-                ->with('developer')
+                ->with(['developer' => fn ($dev) => $dev
+                    ->withAvg('ratings', 'nilai')
+                    ->withCount('ratings')])
                 ->orderByDesc('is_winner')
                 ->orderBy('harga')
                 ->orderBy('id'),

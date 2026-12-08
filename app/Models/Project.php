@@ -45,6 +45,11 @@ class Project extends Model
         return $this->hasMany(Bid::class, 'project_id');
     }
 
+    public function rating(): HasOne
+    {
+        return $this->hasOne(Rating::class, 'project_id');
+    }
+
     public function winnerBid(): HasOne
     {
         return $this->hasOne(Bid::class, 'project_id')->where('is_winner', true);

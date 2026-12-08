@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProjectController::class, 'index'])->name('projects.index');
@@ -25,6 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/projects/{project}/bids/{bid}/winner', [BidController::class, 'pickWinner'])
         ->whereNumber(['project', 'bid'])
         ->name('bids.winner');
+    Route::post('/projects/{project}/rating', [RatingController::class, 'store'])
+        ->whereNumber('project')
+        ->name('ratings.store');
 
     Route::get('/admin', [ProjectController::class, 'adminIndex'])->name('admin.index');
     Route::post('/admin/projects/{project}/status', [ProjectController::class, 'updateStatus'])
